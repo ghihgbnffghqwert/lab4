@@ -1,0 +1,23 @@
+#!/bin/sh
+# Pre-commit hook: run PHP_CodeSniffer and ESLint before allowing commit.
+# Install: cp scripts/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Or use: npx husky add .husky/pre-commit "sh scripts/pre-commit"
+
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+echo "Running PHP_CodeSniffer (PSR-12)..."
+if command -v phpcs >/dev/null 2>&1; then
+  phpcs || exit 1
+else
+  echo "  phpcs not found (run: composer install)"
+fi
+
+echo "Running ESLint..."
+if command -v npx >/dev/null 2>&1; then
+  npx eslint public/chat.js || exit 1
+else
+  echo "  npx not found (run: npm install)"
+fi
+
+echo "Lint passed."

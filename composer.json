@@ -1,0 +1,13 @@
+{
+    "name": "project/site",
+    "description": "PHP/JS site with linting",
+    "require-dev": {
+        "squizlabs/php_codesniffer": "^3.7"
+    },
+    "scripts": {
+        "lint": "phpcs"
+    },
+    "config": {
+        "allow-plugins": {}
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "site-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "husky": "^9.0.0"
+  },
+  "scripts": {
+    "lint": "eslint public/chat.js",
+    "prepare": "husky 2>/dev/null || true"
+  }
+}
